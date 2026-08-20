@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - OAPI Absences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAFAF0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .carte {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 6px solid #F5C400;
+            padding: 35px 40px;
+            width: 360px;
+        }
+        h1 {
+            color: #0B6E4F;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 4px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+        input {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus {
+            outline: none;
+            border-color: #0B6E4F;
+        }
+        .erreur {
+            color: #b23a24;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: #0B6E4F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #094f39;
+        }
+        .lien {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .lien a {
+            color: #0B6E4F;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <h1>Connexion - OAPI Absences</h1>
+
+        {% if form.non_field_errors %}
+            {% for erreur in form.non_field_errors %}
+                <div class="erreur">{{ erreur }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="id_username">Adresse email ou nom d'utilisateur</label>
+            {{ form.username }}
+
+            <label for="id_password">Mot de passe</label>
+            {{ form.password }}
+
+            <button type="submit">Se connecter</button>
+        </form>
+
+        <div class="lien">
+            Pas encore de compte ? <a href="{% url 'inscription' %}">S'inscrire</a>
+        </div>
+    </div>
+</body>
+</html>

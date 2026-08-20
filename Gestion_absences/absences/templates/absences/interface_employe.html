@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Tableau de bord - OAPI Absences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAFAF0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 60px;
+        }
+        h1 {
+            color: #0B6E4F;
+            text-align: center;
+        }
+        p.sous-titre {
+            color: #555;
+            margin-bottom: 40px;
+        }
+        .grille-boutons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 420px;
+        }
+        .bouton {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 16px;
+            background-color: white;
+            border: 2px solid #F5C400;
+            border-radius: 12px;
+            padding: 18px 24px;
+            text-decoration: none;
+            color: #0B6E4F;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .bouton:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            background-color: #FFF9E0;
+        }
+        .emoji {
+            font-size: 28px;
+        }
+        .bouton.deconnexion {
+            color: #0B6E4F;
+            border-color: #0B6E4F;
+        }
+        .badge-solde {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: white;
+            border: 2px solid #0B6E4F;
+            border-radius: 30px;
+            padding: 10px 22px;
+            margin-bottom: 35px;
+            font-weight: bold;
+            color: #0B6E4F;
+            font-size: 15px;
+        }
+        .badge-solde .valeur {
+            background-color: #F5C400;
+            color: #0B6E4F;
+            border-radius: 20px;
+            padding: 2px 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bienvenu.e sur votre plateforme OAPI~absences {{ employe.civilite }} {{ employe.nom.}}{{ employe.prenom}}</h1>
+    <p class="sous-titre">Que voulez-vous faire aujourd'hui ?</p>
+
+    <div class="badge-solde">
+        📅 Solde {{ annee_courante }} :
+        {% if solde %}
+            <span class="valeur">{{ solde.reste }} jour(s) restant(s)</span>
+        {% else %}
+            <span class="valeur">non renseigné</span>
+        {% endif %}
+    </div>
+{% if request.user.responsable %}
+    <div class="alert alert-info d-flex justify-content-between align-items-center">
+        <span>Vous êtes sur votre espace personnel d'absence.</span>
+        <a href="{% url 'interface_responsable' %}" class="btn btn-sm btn-outline-dark">
+            ⬅ Retour à mon tableau de bord Responsable
+        </a>
+    </div>
+{% endif %}
+    <div class="grille-boutons">
+        <a href="{% url 'nouvelle_demande' %}" class="bouton">
+            <span class="emoji">📝</span>
+            Nouvelle demande
+        </a>
+
+        <a href="{% url 'historique_demandes' %}" class="bouton">
+            <span class="emoji">⏳</span>
+            Voir mon historique de demandes
+        </a>
+        
+<a href="{% url 'profil' %}" class="bouton">
+    <span class="emoji">🪪</span>
+    Mon profil
+</a>
+        
+        <a href="{% url 'deconnexion' %}" class="bouton deconnexion">
+            🔓 Se déconnecter
+        </a>
+    </div>
+</body>
+</html>

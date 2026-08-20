@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Inscription - OAPI Absences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAFAF0;
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+        .carte {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 6px solid #F5C400;
+            padding: 35px 40px;
+            width: 420px;
+        }
+        h1 {
+            color: #0B6E4F;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        label {
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 4px;
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+        input, select {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #0B6E4F;
+        }
+        .erreur {
+            color: #b23a24;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: #0B6E4F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #094f39;
+        }
+        .lien {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        .lien a {
+            color: #0B6E4F;
+            font-weight: bold;
+        }
+        #champ-fonction, #champ-service, #champ-chef-service {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <h1>Créer un compte - OAPI Absences</h1>
+        <form method="post" novalidate>
+            {% csrf_token %}
+
+            <label for="id_nom">Nom</label>
+            {{ form.nom }}
+            {% for erreur in form.nom.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_prenom">Prénom</label>
+            {{ form.prenom }}
+            {% for erreur in form.prenom.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_sexe">Sexe</label>
+            {{ form.sexe }}
+            {% for erreur in form.sexe.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_email">Adresse email</label>
+            {{ form.email }}
+            {% for erreur in form.email.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_telephone">Numéro de téléphone</label>
+            {{ form.telephone }}
+            {% for erreur in form.telephone.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_password1">Mot de passe</label>
+            {{ form.password1 }}
+            {% for erreur in form.password1.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_password2">Confirmer le mot de passe</label>
+            {{ form.password2 }}
+            {% for erreur in form.password2.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_matricule">Matricule</label>
+            {{ form.matricule }}
+            {% for erreur in form.matricule.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <label for="id_role">Rôle</label>
+            {{ form.role }}
+            {% for erreur in form.role.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <div id="champ-superieur">
+                <label for="id_niveau">Niveau hiérarchique</label>
+                {{ form.niveau }}
+                {% for erreur in form.niveau.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+            </div>
+
+            <label for="id_departement">Département</label>
+            {{ form.departement }}
+            {% for erreur in form.departement.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <div id="champ-service">
+                <label for="id_service">Service</label>
+                {{ form.service }}
+                {% for erreur in form.service.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+            </div>
+
+            <label for="id_datePriseService">Date de prise de service</label>
+            {{ form.datePriseService }}
+            {% for erreur in form.datePriseService.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+
+            <div id="champ-fonction">
+                <label for="id_fonction">Fonction</label>
+                {{ form.fonction }}
+                {% for erreur in form.fonction.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+            </div>
+
+            <div id="champ-chef-service">
+                <label for="id_responsable_rattachement">Chef de service</label>
+                {{ form.responsable_rattachement }}
+                {% for erreur in form.responsable_rattachement.errors %}<div class="erreur">{{ erreur }}</div>{% endfor %}
+            </div>
+
+            <button type="submit">S'inscrire</button>
+        </form>
+        <div class="lien">
+            Déjà un compte ? <a href="{% url 'connexion' %}">Se connecter</a>
+        </div>
+    </div>
+
+   <script>
+    // --- Données de l'organigramme (doit rester en phase avec forms.py) ---
+    const SERVICES_PAR_DIRECTION = {
+        'DG': [],
+        'DBCT': [
+            "Service des brevets et des obtentions végétales",
+            "Service de l'information brevet",
+            "Service de l'innovation et de la valorisation",
+        ],
+        'DMSD': [
+            "Service des marques",
+            "Service des IG",
+            "Service des noms commerciaux et DMI",
+            "Service du suivi post délivrance",
+        ],
+        'DSIP': [
+            "Service d'accueil",
+            "Service de la production",
+            "Service du développement et de l'intégration",
+            "Service de la publication",
+        ],
+        'DPC': [
+            "Service des études et de la prospective",
+            "Service de la coopération internationale",
+            "Service des relations SNL/OGC",
+        ],
+        'DAJ': [
+            "Service de l'assistance et du conseil",
+            "Service du contentieux et MAR",
+            "Service du Greffe",
+        ],
+        'DFP': [
+            "Service de la comptabilité et du budget",
+            "Service des finances",
+            "Service de gestion du patrimoine",
+        ],
+        'CABINET': [
+            "RH",
+            "Approvisionnement et logistique",
+            "Communication et protocole",
+        ],
+        'ACADEMIE': [
+            "Service des programmes et de la formation",
+            "Service de la scolarité et des bourses",
+        ],
+    };
+
+    const roleSelect = document.getElementById('id_role');
+    const niveauSelect = document.getElementById('id_niveau');
+    const departementSelect = document.getElementById('id_departement');
+    const serviceSelect = document.getElementById('id_service');
+
+    const champFonction = document.getElementById('champ-fonction');
+    const champSuperieur = document.getElementById('champ-superieur');
+    const champChefService = document.getElementById('champ-chef-service');
+    const champService = document.getElementById('champ-service');
+
+    // Remplit le <select> service selon la direction choisie
+    function remplirServices() {
+        const direction = departementSelect.value;
+        const services = SERVICES_PAR_DIRECTION[direction] || [];
+
+        serviceSelect.innerHTML = '';
+        if (services.length === 0) {
+            const option = document.createElement('option');
+            option.value = '';
+            option.textContent = '---------';
+            serviceSelect.appendChild(option);
+            return;
+        }
+
+        const optionVide = document.createElement('option');
+        optionVide.value = '';
+        optionVide.textContent = '---------';
+        serviceSelect.appendChild(optionVide);
+
+        services.forEach(function(nomService) {
+            const option = document.createElement('option');
+            option.value = nomService;
+            option.textContent = nomService;
+            serviceSelect.appendChild(option);
+        });
+    }
+
+    // Détermine si le champ service doit être visible (Employé ou Chef de service uniquement)
+    function toggleService() {
+        const estResponsable = roleSelect.value === 'responsable';
+        const niveau = niveauSelect.value;
+
+        const serviceRequis = (!estResponsable) || (estResponsable && niveau === 'chef_service');
+        champService.style.display = serviceRequis ? 'block' : 'none';
+    }
+
+    function toggleChamps() {
+        const estResponsable = roleSelect.value === 'responsable';
+        champFonction.style.display = estResponsable ? 'block' : 'none';
+        champSuperieur.style.display = estResponsable ? 'block' : 'none';
+        champChefService.style.display = estResponsable ? 'none' : 'block';
+        toggleService();
+    }
+
+    roleSelect.addEventListener('change', toggleChamps);
+    niveauSelect.addEventListener('change', toggleService);
+    departementSelect.addEventListener('change', function() {
+        remplirServices();
+        toggleService();
+    });
+
+    // Initialisation au chargement de la page
+    remplirServices();
+    toggleChamps();
+</script>
+</body>
+</html>

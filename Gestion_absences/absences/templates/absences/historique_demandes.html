@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Historique des Demandes - OAPI Absences</title>
+    <style>
+        body { background-color: #FAFAF0; font-family: Arial, sans-serif; color: #333; margin: 0; padding: 20px; }
+        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; border-top: 5px solid #F5C400; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #0B6E4F; border-bottom: 2px solid #0B6E4F; padding-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #0B6E4F; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        .badge { padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: bold; color: white; display: inline-block; }
+        .badge-en_attente { background-color: #f0ad4e; }
+        .badge-validee { background-color: #5cb85c; }
+        .badge-rejetee { background-color: #d9534f; }
+        .badge-annulee { background-color: #777; }
+        .btn-back { display: inline-block; margin-top: 20px; color: #0B6E4F; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Historique de mes demandes</h1>
+        <p>Agent : <strong>{{ employe.civilite }} {{ employe.nom }} {{ employe.prenom }}</strong></p>
+
+        {% if demandes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>N°</th>
+                    <th>Date dépôt</th>
+                    <th>Période</th>
+                    <th>Jours</th>
+                    <th>Type Circuit</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for d in demandes %}
+                <tr>
+                    <td>#{{ d.numeroDemande }}</td>
+                    <td>{{ d.dateDepot|date:"d/m/Y" }}</td>
+                    <td>Du {{ d.dateDebut|date:"d/m/Y" }} au {{ d.dateFin|date:"d/m/Y" }}</td>
+                    <td>{{ d.nombreJours }} j</td>
+                    <td>{{ d.get_typeCircuit_display|default:d.typeCircuit }}</td>
+                    <td>
+                        <span class="badge badge-{{ d.statut }}">
+                            {{ d.get_statut_display|default:d.statut }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p>Vous n'avez soumis aucune demande pour le moment.</p>
+        {% endif %}
+
+        <a href="{% url 'interface_employe' %}" class="btn-back">&larr; Retour au tableau de bord</a>
+    </div>
+</body>
+</html>

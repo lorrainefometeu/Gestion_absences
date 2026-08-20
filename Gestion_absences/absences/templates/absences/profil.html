@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon profil - OAPI Absences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAFAF0;
+            display: flex;
+            justify-content: center;
+            padding: 50px 20px;
+        }
+        .carte {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 6px solid #F5C400;
+            padding: 35px 40px;
+            width: 480px;
+        }
+        h1 {
+            color: #0B6E4F;
+            font-size: 22px;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .champ {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .champ:last-child {
+            border-bottom: none;
+        }
+        .champ .label {
+            font-weight: bold;
+            color: #333;
+            font-size: 14px;
+        }
+        .champ .valeur {
+            color: #555;
+            font-size: 14px;
+            text-align: right;
+        }
+        .badge-role {
+            display: inline-block;
+            background-color: #0B6E4F;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .retour {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #0B6E4F;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="carte">
+        <h1>Mon profil</h1>
+
+        {% if responsable %}
+            <div class="badge-role">{{ responsable.get_niveau_display }}</div>
+        {% elif employe %}
+            <div class="badge-role">{{ employe.fonction }}</div>
+        {% endif %}
+
+        <div class="champ">
+            <span class="label">Nom d'utilisateur</span>
+            <span class="valeur">{{ username }}</span>
+        </div>
+
+        {% if responsable %}
+            <div class="champ">
+                <span class="label">Nom complet</span>
+                <span class="valeur">{{ responsable.civilite }} {{ responsable.prenom }} {{ responsable.nom }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Matricule</span>
+                <span class="valeur">{{ responsable.matricule }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Email</span>
+                <span class="valeur">{{ responsable.email }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Téléphone</span>
+                <span class="valeur">{{ responsable.telephone }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Département</span>
+                <span class="valeur">{{ responsable.departement }}</span>
+            </div>
+            {% if responsable.service %}
+            <div class="champ">
+                <span class="label">Service</span>
+                <span class="valeur">{{ responsable.service }}</span>
+            </div>
+            {% endif %}
+            <div class="champ">
+                <span class="label">Fonction</span>
+                <span class="valeur">{{ responsable.fonction }}</span>
+            </div>
+        {% elif employe %}
+            <div class="champ">
+                <span class="label">Nom complet</span>
+                <span class="valeur">{{ employe.civilite }} {{ employe.prenom }} {{ employe.nom }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Matricule</span>
+                <span class="valeur">{{ employe.matricule }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Email</span>
+                <span class="valeur">{{ employe.email }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Téléphone</span>
+                <span class="valeur">{{ employe.telephone }}</span>
+            </div>
+            <div class="champ">
+                <span class="label">Département</span>
+                <span class="valeur">{{ employe.departement }}</span>
+            </div>
+            {% if employe.service %}
+            <div class="champ">
+                <span class="label">Service</span>
+                <span class="valeur">{{ employe.service }}</span>
+            </div>
+            {% endif %}
+            <div class="champ">
+                <span class="label">Fonction</span>
+                <span class="valeur">{{ employe.fonction }}</span>
+            </div>
+        {% endif %}
+
+        {% if request.user.responsable %}
+            <a href="{% url 'interface_responsable' %}" class="retour">&larr; Retour au tableau de bord</a>
+        {% else %}
+            <a href="{% url 'interface_employe' %}" class="retour">&larr; Retour au tableau de bord</a>
+        {% endif %}
+    </div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>OAPI Absences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAFAF0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .logo-bande {
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, #0B6E4F 50%, #F5C400 50%);
+            position: absolute;
+            top: 0;
+        }
+        h1 {
+            color: #0B6E4F;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+        p.slogan {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+        .actions {
+            display: flex;
+            gap: 20px;
+        }
+        .bouton {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+        }
+        .bouton.principal {
+            background-color: #0B6E4F;
+            color: white;
+        }
+        .bouton.principal:hover {
+            background-color: #094f39;
+        }
+        .bouton.secondaire {
+            background-color: white;
+            color: #0B6E4F;
+            border: 2px solid #F5C400;
+        }
+        .bouton.secondaire:hover {
+            background-color: #FFF9E0;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-bande"></div>
+    <h1>OAPI Absences</h1>
+    <p class="slogan">Gérez vos demandes d'absence simplement et rapidement</p>
+
+    <div class="actions">
+        <a href="{% url 'connexion' %}" class="bouton principal">Se connecter</a>
+        <a href="{% url 'inscription' %}" class="bouton secondaire">Créer un compte</a>
+    </div>
+</body>
+</html>

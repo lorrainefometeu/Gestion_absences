@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistiques - OAPI Absences</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --vert-fonce: #064e3b; }
+        body { background-color: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; }
+        .text-vert-fonce { color: var(--vert-fonce); }
+        .stat-card { border-radius: 12px; padding: 20px; color: white; }
+        .stat-total { background-color: #064e3b; }
+        .stat-validees { background-color: #10b981; }
+        .stat-rejetees { background-color: #ef4444; }
+        .stat-attente { background-color: #f0ad4e; }
+        .stat-nombre { font-size: 2rem; font-weight: 700; }
+    </style>
+</head>
+<body>
+<div class="container-fluid py-4 px-md-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="text-vert-fonce fw-bold mb-0">
+            <i class="fa-solid fa-chart-column me-2"></i>Statistiques des demandes
+        </h1>
+        <a href="{% url 'interface_responsable' %}" class="btn btn-outline-secondary fw-semibold">
+            <i class="fa-solid fa-arrow-left me-1"></i> Retour au tableau de bord
+        </a>
+    </div>
+
+    <!-- Cartes globales -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card stat-total">
+                <div class="stat-nombre">{{ total }}</div>
+                <div>Total des demandes</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card stat-validees">
+                <div class="stat-nombre">{{ validees }}</div>
+                <div>Validées</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card stat-rejetees">
+                <div class="stat-nombre">{{ rejetees }}</div>
+                <div>Rejetées</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card stat-attente">
+                <div class="stat-nombre">{{ en_attente }}</div>
+                <div>En attente</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Par type de circuit -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="text-vert-fonce fw-bold"><i class="fa-solid fa-calendar-days me-2"></i>Demandes de congé</h5>
+                    <table class="table table-sm mb-0">
+                        <tr><td>Total</td><td class="text-end fw-bold">{{ stats_conge.total }}</td></tr>
+                        <tr><td>Validées</td><td class="text-end text-success fw-bold">{{ stats_conge.validees }}</td></tr>
+                        <tr><td>Rejetées</td><td class="text-end text-danger fw-bold">{{ stats_conge.rejetees }}</td></tr>
+                        <tr><td>En attente</td><td class="text-end text-warning fw-bold">{{ stats_conge.en_attente }}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="text-vert-fonce fw-bold"><i class="fa-solid fa-calendar-day me-2"></i>Demandes journalières</h5>
+                    <table class="table table-sm mb-0">
+                        <tr><td>Total</td><td class="text-end fw-bold">{{ stats_journalier.total }}</td></tr>
+                        <tr><td>Validées</td><td class="text-end text-success fw-bold">{{ stats_journalier.validees }}</td></tr>
+                        <tr><td>Rejetées</td><td class="text-end text-danger fw-bold">{{ stats_journalier.rejetees }}</td></tr>
+                        <tr><td>En attente</td><td class="text-end text-warning fw-bold">{{ stats_journalier.en_attente }}</td></tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Par département -->
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <h5 class="text-vert-fonce fw-bold mb-3"><i class="fa-solid fa-building me-2"></i>Répartition par département</h5>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Département</th>
+                            <th class="text-center">Total</th>
+                            <th class="text-center">Validées</th>
+                            <th class="text-center">Rejetées</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for dep in par_departement %}
+                        <tr>
+                            <td>{{ dep.employe__departement }}</td>
+                            <td class="text-center">{{ dep.total }}</td>
+                            <td class="text-center text-success fw-bold">{{ dep.validees }}</td>
+                            <td class="text-center text-danger fw-bold">{{ dep.rejetees }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="4" class="text-center text-muted py-4">Aucune donnée disponible.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

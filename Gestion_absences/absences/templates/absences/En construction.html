@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ titre }} - OAPI Absences</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #FAFAF0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+        h1 { color: #0B6E4F; }
+        a {
+            margin-top: 20px;
+            color: #0B6E4F;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 2px solid #F5C400;
+        }
+    </style>
+</head>
+<body>
+    <h1>{{ titre }}</h1>
+    <p>Cette page est en cours de construction.</p>
+    <a href="{% url 'interface_employe' %}">&larr; Retour au tableau de bord</a>
+</body>
+</html>

@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tableau de bord des validations</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --vert-fonce: #064e3b;
+            --vert-principal: #10b981;
+        }
+
+        body {
+            background-color: #f8fafc;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        .text-vert-fonce {
+            color: var(--vert-fonce);
+        }
+
+        /* =========================
+           INFORMATIONS RESPONSABLE
+        ========================= */
+
+        .responsable-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .responsable-nom {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #fff;
+            color: #1e293b;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 9px 15px;
+            font-weight: 700;
+            box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+        }
+
+        .responsable-departement {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #6c757d;
+            color: white;
+            border-radius: 8px;
+            padding: 9px 15px;
+            font-weight: 700;
+            box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+        }
+
+        /* =========================
+           DESIGN DES ONGLETS
+        ========================= */
+
+        .nav-tabs {
+            border-bottom: 2px solid #e2e8f0;
+            width: 100%;
+        }
+
+        .nav-tabs .nav-link {
+            color: #64748b;
+            font-weight: 600;
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 0.75rem 1.25rem;
+            margin-bottom: -2px;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--vert-fonce);
+            border-bottom: 3px solid #d97706;
+            background-color: transparent;
+        }
+
+        /* =========================
+           BADGES
+        ========================= */
+
+        .badge-duree {
+            background-color: #f1f5f9;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            font-weight: 600;
+        }
+
+        .badge-valide {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .badge-rejete {
+            background-color: #ef4444;
+            color: white;
+        }
+
+        /* =========================
+           BOUTON VALIDER
+        ========================= */
+
+        .btn-valider {
+            background-color: #10b981;
+            color: white;
+        }
+
+        .btn-valider:hover {
+            background-color: #059669;
+            color: white;
+        }
+
+        /* =========================
+           TABLEAUX
+        ========================= */
+
+        .table-card {
+            width: 100%;
+        }
+
+        .table-card table {
+            width: 100%;
+        }
+
+        .table-card th {
+            white-space: nowrap;
+        }
+
+        .table-card td {
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container-fluid py-4 px-md-5">
+
+    <!-- =====================================================
+         EN-TÊTE PRINCIPAL
+    ====================================================== -->
+
+    <div class="d-flex flex-wrap justify-content-between align-items-start mb-4 gap-3">
+
+        <!-- Partie gauche -->
+        <div class="flex-grow-1">
+
+            <div class="d-flex align-items-center flex-wrap gap-3">
+
+    <h1 class="text-vert-fonce fw-bold mb-0">
+        Tableau de bord des validations
+    </h1>
+
+   {% if request.user.employe or request.user.responsable %}
+    
+    <!-- Nom -->
+    <span class="badge bg-light text-dark border px-3 py-2 fs-6 shadow-sm">
+        <i class="fa-solid fa-user-tie me-2"></i>
+        {% if request.user.responsable %}
+            {{ request.user.responsable.civilite }}
+            {{ request.user.responsable.prenom }}
+            {{ request.user.responsable.nom }}
+        {% else %}
+            {{ request.user.employe.civilite }}
+            {{ request.user.employe.prenom }}
+            {{ request.user.employe.nom }}
+        {% endif %}
+    </span>
+    <!-- Fonction -->
+    {% if request.user.responsable %}
+        <span class="badge bg-secondary px-3 py-2 fs-6 shadow-sm">
+            <i class="fa-solid fa-briefcase me-2"></i>
+            {{ request.user.responsable.fonction }}
+        </span>
+    {% endif %}
+    <!-- Département -->
+    <span class="badge bg-secondary px-3 py-2 fs-6 shadow-sm">
+        <i class="fa-solid fa-building me-2"></i>
+        Dép. {% if request.user.responsable %}{{ request.user.responsable.departement }}{% else %}{{ request.user.employe.departement }}{% endif %}
+    </span>
+{% endif %}
+
+</div>
+
+            <!-- Informations du responsable -->
+
+            <p class="text-muted fs-5 mb-0">
+                Gérez et traitez les demandes d'absence de vos collaborateurs.
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             BOUTONS À DROITE
+        ================================================== -->
+<div class="d-flex align-items-center gap-2 flex-wrap">
+
+    <!-- Nouvelle demande : absent pour le DG -->
+    {% if not responsable or responsable.niveau != 'dg' %}
+        <a href="{% url 'nouvelle_demande' %}"
+           class="btn btn-success fw-bold shadow-sm px-4 py-3">
+
+            <i class="fa-solid fa-plus-circle me-1"></i>
+            Nouvelle demande d'absence
+
+        </a>
+    {% endif %}
+    {% if est_rh %}
+    <a href="{% url 'statistiques_rh' %}" class="btn btn-outline-success fw-semibold shadow-sm px-4 py-3">
+        <i class="fa-solid fa-chart-column me-1"></i>
+        Statistiques
+    </a>
+    <a href="{% url 'liste_employes_rh' %}" class="btn btn-outline-success fw-semibold shadow-sm px-4 py-3">
+        <i class="fa-solid fa-users me-1"></i>
+        Gestion des employés
+    </a>
+{% endif %}
+<a href="{% url 'profil' %}"
+   class="btn btn-outline-secondary fw-semibold shadow-sm px-4 py-3">
+
+    <i class="fa-solid fa-id-card me-1"></i>
+    Mon profil
+
+</a>
+    <!-- Déconnexion -->
+    <a href="{% url 'deconnexion' %}"
+       class="btn btn-outline-danger fw-semibold shadow-sm px-4 py-3">
+
+        <i class="fa-solid fa-right-from-bracket me-1"></i>
+        Déconnexion
+
+    </a>
+
+</div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MESSAGES
+    ====================================================== -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show mb-4 shadow-sm"
+                 role="alert">
+
+                {{ message }}
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert"
+                        aria-label="Close">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         ONGLET DE NAVIGATION
+    ====================================================== -->
+
+    <ul class="nav nav-tabs mb-4 w-100"
+        id="demandesTab"
+        role="tablist">
+
+        <!-- Demandes en attente -->
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link active"
+                    id="en-attente-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#en-attente"
+                    type="button"
+                    role="tab">
+
+                <i class="fa-solid fa-inbox me-2"></i>
+
+                Demandes en attente
+
+                <span class="badge bg-warning text-dark rounded-pill ms-2">
+                    {{ demandes_en_attente|length }}
+                </span>
+
+            </button>
+
+        </li>
+
+
+        <!-- Historique -->
+        <li class="nav-item" role="presentation">
+
+            <button class="nav-link"
+                    id="historique-tab"
+                    data-bs-toggle="tab"
+                    data-bs-target="#historique"
+                    type="button"
+                    role="tab">
+
+                <i class="fa-solid fa-clock-rotate-left me-2"></i>
+
+                Historique des demandes traitées
+
+            </button>
+
+        </li>
+
+    </ul>
+
+
+    <!-- =====================================================
+         CONTENU DES ONGLETS
+    ====================================================== -->
+
+    <div class="tab-content w-100"
+         id="demandesTabContent">
+
+
+        <!-- =================================================
+             ONGLET 1 : DEMANDES EN ATTENTE
+        ================================================== -->
+
+        <div class="tab-pane fade show active"
+             id="en-attente"
+             role="tabpanel">
+
+            <div class="card shadow-sm border-0 table-card">
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th scope="col" class="ps-4">
+                                        N°
+                                    </th>
+
+                                    <th scope="col">
+                                        Employé
+                                    </th>
+
+                                    <th scope="col">
+                                        Période
+                                    </th>
+
+                                    <th scope="col">
+                                        Durée
+                                    </th>
+
+                                    <th scope="col">
+                                        Motif
+                                    </th>
+
+                                    <th scope="col" class="text-center">
+                                        Actions
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody>
+
+                                {% for demande in demandes_en_attente %}
+
+                                    <tr>
+
+                                        <!-- Numéro -->
+                                        <td class="ps-4 fw-semibold text-muted">
+                                            #{{ forloop.counter }}
+                                        </td>
+
+
+                                        <!-- Employé -->
+                                        <td>
+
+                                            <div class="fw-bold text-dark">
+
+                                                {{ demande.employe.civilite }}
+                                                {{ demande.employe.prenom }}
+                                                {{ demande.employe.nom }}
+
+                                            </div>
+
+                                            <small class="text-muted">
+
+                                                Dép.
+                                                {{ demande.employe.departement }}
+
+                                                -
+
+                                                {{ demande.employe.fonction }}
+
+                                            </small>
+
+                                        </td>
+
+
+                                        <!-- Période -->
+                                        <td>
+
+                                            <i class="fa-regular fa-calendar me-2 text-muted"></i>
+
+                                            Du
+                                            {{ demande.dateDebut|date:"d/m/Y" }}
+
+                                            au
+
+                                            {{ demande.dateFin|date:"d/m/Y" }}
+
+                                        </td>
+
+
+                                        <!-- Durée -->
+                                        <td>
+
+                                            <span class="badge badge-duree px-3 py-2 rounded-pill">
+
+                                                {{ demande.nombreJours }}
+                                                jour(s)
+
+                                            </span>
+
+                                        </td>
+
+
+                                        <!-- Motif -->
+                                        <td>
+                                            {{ demande.motif|default:"—" }}
+                                        </td>
+
+
+                                        <!-- Actions -->
+                                        <td class="text-center">
+
+                                            <div class="d-flex flex-column gap-2 align-items-center py-2">
+
+
+          <!-- Valider / Refuser : uniquement le valideur désigné -->
+{% if demande.valideur == employe_responsable %}
+    <div class="btn-group" role="group">
+        <a href="{% url 'valider_demande' demande.numeroDemande %}" class="btn btn-valider btn-sm px-3 fw-semibold">
+            <i class="fa-solid fa-check me-1"></i> Valider
+        </a>
+        <button type="button" class="btn btn-outline-danger btn-sm px-3 fw-semibold"
+        data-bs-toggle="modal" data-bs-target="#modalRefus"
+        data-refus-url="{% url 'refuser_demande' demande.numeroDemande %}"
+        data-refus-numero="{{ demande.numeroDemande }}">
+    <i class="fa-solid fa-xmark me-1"></i> Refuser
+</button>
+    </div>
+{% endif %}
+
+<!-- Reliquat : le RH (tous départements) ou le valideur désigné -->
+{% if est_rh %}
+    <form action="{% url 'ajouter_reliquat' demande.employe.matricule %}" method="POST" class="d-inline-flex gap-1 align-items-center">
+        {% csrf_token %}
+        <input type="number" name="annee" value="2026" class="form-control form-control-sm" style="width: 75px;" title="Année" required>
+        <input type="number" step="0.5" name="jours" class="form-control form-control-sm" style="width: 70px;" placeholder="Jours" required>
+        <button type="submit" class="btn btn-warning btn-sm text-nowrap fw-semibold">
+            <i class="fa-solid fa-plus-circle me-1"></i> Reliquat
+        </button>
+    </form>
+{% endif %}
+
+                                            </div>
+
+                                        </td>
+
+                                    </tr>
+
+
+                                {% empty %}
+
+                                    <tr>
+
+                                        <td colspan="6"
+                                            class="text-center py-5 text-muted">
+
+                                            <i class="fa-solid fa-inbox fa-3x mb-3 d-block text-secondary opacity-50"></i>
+
+                                            Aucune demande en attente de validation pour le moment.
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             ONGLET 2 : HISTORIQUE
+        ================================================== -->
+
+        <div class="tab-pane fade"
+             id="historique"
+             role="tabpanel">
+
+            <div class="card shadow-sm border-0 table-card">
+
+                <div class="card-body p-0">
+
+                    <div class="table-responsive">
+
+                        <table class="table table-hover align-middle mb-0">
+
+                            <thead class="table-light">
+
+                                <tr>
+
+                                    <th scope="col" class="ps-4">
+                                        N°
+                                    </th>
+
+                                    <th scope="col">
+                                        Employé
+                                    </th>
+
+                                    <th scope="col">
+                                        Période
+                                    </th>
+
+                                    <th scope="col">
+                                        Durée
+                                    </th>
+
+                                    <th scope="col">
+                                        Motif
+                                    </th>
+
+                                    <th scope="col" class="text-center">
+                                        Statut
+                                    </th>
+
+                                </tr>
+
+                            </thead>
+                     {% for emp in tous_employes %}
+                                    <tr>
+                                        <td class="ps-4">
+                                            <div class="fw-bold text-dark">
+                                                {{ emp.civilite }} {{ emp.prenom }} {{ emp.nom }}
+                                            </div>
+                                            <small class="text-muted">{{ emp.fonction }}</small>
+                                        </td>
+
+                                        <td>{{ emp.departement }}</td>
+
+                                        <td>
+                                            {% if emp.solde_courant %}
+                                                <span class="badge {% if emp.solde_courant.reste <= 0 %}bg-danger{% else %}badge-duree{% endif %} px-3 py-2 rounded-pill">
+                                                    {{ emp.solde_courant.reste }} jour(s)
+                                                </span>
+                                            {% else %}
+                                                <span class="badge bg-secondary px-3 py-2 rounded-pill">
+                                                    Aucun solde initialisé
+                                                </span>
+                                            {% endif %}
+                                        </td>
+
+                                        <td class="text-center">
+                                            <form action="{% url 'ajouter_reliquat' emp.matricule %}" method="POST" class="d-inline-flex gap-1 align-items-center">
+                                                {% csrf_token %}
+                                                <input type="number" name="annee" value="{{ annee_courante }}" class="form-control form-control-sm" style="width: 75px;" title="Année" required>
+                                                <input type="number" step="0.5" name="jours" class="form-control form-control-sm" style="width: 70px;" placeholder="Jours" required>
+                                                <button type="submit" class="btn btn-warning btn-sm text-nowrap fw-semibold">
+                                                    <i class="fa-solid fa-plus-circle me-1"></i> Reliquat
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                {% empty %}
+                                    
+                                {% endfor %}
+
+                            <tbody>
+
+                                {% for demande in demandes_traitees %}
+
+                                    <tr>
+
+                                        <td class="ps-4 fw-semibold text-muted">
+                                            #{{ forloop.counter }}
+                                        </td>
+
+
+                                        <td>
+
+                                            <div class="fw-bold text-dark">
+
+                                                {{ demande.employe.civilite }}
+                                                {{ demande.employe.prenom }}
+                                                {{ demande.employe.nom }}
+
+                                            </div>
+
+                                            <small class="text-muted">
+
+                                                Dép.
+                                                {{ demande.employe.departement }}
+
+                                                -
+
+                                                {{ demande.employe.fonction }}
+
+                                            </small>
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <i class="fa-regular fa-calendar me-2 text-muted"></i>
+
+                                            Du
+                                            {{ demande.dateDebut|date:"d/m/Y" }}
+
+                                            au
+
+                                            {{ demande.dateFin|date:"d/m/Y" }}
+
+                                        </td>
+
+
+                                        <td>
+
+                                            <span class="badge badge-duree px-3 py-2 rounded-pill">
+
+                                                {{ demande.nombreJours }}
+                                                jour(s)
+
+                                            </span>
+
+                                        </td>
+
+
+                                        <td>
+                                            {{ demande.motif|default:"—" }}
+                                        </td>
+
+
+                                        <td class="text-center">
+
+                                            {% if demande.statut == 'validee' %}
+
+                                                <span class="badge badge-valide px-3 py-2 rounded-pill">
+
+                                                    <i class="fa-solid fa-circle-check me-1"></i>
+                                                    Validée
+
+                                                </span>
+
+                                            {% elif demande.statut == 'rejetee' %}
+
+    <span class="badge badge-rejete px-3 py-2 rounded-pill">
+        <i class="fa-solid fa-circle-xmark me-1"></i>
+        Rejetée
+    </span>
+
+    {% if demande.motifRejet %}
+        <br>
+        <small class="text-muted d-block mt-1" style="max-width: 200px;">
+            <i class="fa-solid fa-comment-dots me-1"></i>
+            {{ demande.motifRejet|truncatechars:60 }}
+        </small>
+    {% endif %}
+
+{% else %}
+
+                                                <span class="badge bg-secondary px-3 py-2 rounded-pill">
+
+                                                    {{ demande.get_statut_display }}
+
+                                                </span>
+
+                                            {% endif %}
+
+                                        </td>
+
+                                    </tr>
+
+
+                                {% empty %}
+
+                                    <tr>
+
+                                        <td colspan="6"
+                                            class="text-center py-5 text-muted">
+
+                                            <i class="fa-solid fa-folder-open fa-3x mb-3 d-block text-secondary opacity-50"></i>
+
+                                            Aucune demande n'a encore été traitée.
+
+                                        </td>
+
+                                    </tr>
+
+                                {% endfor %}
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Modal : motif de refus -->
+<div class="modal fade" id="modalRefus" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <form id="formRefus" method="POST" action="">
+        {% csrf_token %}
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fa-solid fa-circle-xmark text-danger me-2"></i>
+            Refuser la demande <span id="modalRefusNumero"></span>
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <label for="motifRefus" class="form-label fw-semibold">
+            Motif du refus <span class="text-danger">*</span>
+          </label>
+          <textarea class="form-control" id="motifRefus" name="motif" rows="3" required
+                    placeholder="Expliquez la raison du refus..."></textarea>
+          <small class="text-muted">Ce motif sera inclus dans le mail envoyé à l'employé.</small>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-danger fw-semibold">
+            <i class="fa-solid fa-xmark me-1"></i> Confirmer le refus
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const modalRefus = document.getElementById('modalRefus');
+    modalRefus.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        document.getElementById('formRefus').setAttribute('action', button.getAttribute('data-refus-url'));
+        document.getElementById('modalRefusNumero').textContent = '#' + button.getAttribute('data-refus-numero');
+    });
+});
+</script>
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
